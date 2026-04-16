@@ -1,0 +1,121 @@
+// public/script.js
+async function loadStatus() {
+ const res = await fetch('/api/status');
+ const data = await res.json();
+ document.getElementById('status').textContent =
+ `${data.name} — ${data.mode} — ${data.message}`;
+}
+
+document.getElementById('btn').addEventListener('click', loadStatus);
+loadStatus();
+<!-- public/index.html -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Neon Nexus</title>
+ <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+ <main class="hero">
+ <p class="tag">SYSTEM / 2099</p>
+ <h1>NEON NEXUS</h1>
+ <p class="subtitle">Interface futurista para mundos digitais.</p>
+
+ <div class="card">
+ <h2>Status do núcleo</h2>
+ <p id="status">Carregando...</p>
+ <button id="btn">Sincronizar</button>
+ </div>
+ </main>
+
+ <script src="/script.js"></script>
+</body>
+</html>
+/* public/style.css */
+:root {
+ --bg: #090012;
+ --pink: #ff2bd6;
+ --cyan: #00f5ff;
+ --text: #e8f7ff;
+}
+
+* { box-sizing: border-box; }
+body {
+ margin: 0;
+ font-family: Arial, sans-serif;
+ color: var(--text);
+ background:
+ radial-gradient(circle at top, rgba(255,43,214,.18), transparent 30%),
+ radial-gradient(circle at bottom, rgba(0,245,255,.14), transparent 30%),
+ linear-gradient(135deg, #05010a, #12001f 60%, #07070f);
+ min-height: 100vh;
+ display: grid;
+ place-items: center;
+}
+
+.hero {
+ text-align: center;
+ padding: 48px 24px;
+}
+
+.tag {
+ letter-spacing: 4px;
+ color: var(--cyan);
+ text-shadow: 0 0 12px var(--cyan);
+}
+
+h1 {
+ font-size: clamp(3rem, 10vw, 7rem);
+ margin: 10px 0;
+ color: var(--pink);
+ text-shadow: 0 0 20px var(--pink), 0 0 40px rgba(255,43,214,.5);
+}
+
+.subtitle {
+ font-size: 1.1rem;
+ opacity: .9;
+}
+
+.card {
+ margin: 32px auto 0;
+ max-width: 420px;
+ background: rgba(10, 10, 20, .75);
+ border: 1px solid rgba(0,245,255,.35);
+ box-shadow: 0 0 30px rgba(0,245,255,.12);
+ backdrop-filter: blur(10px);
+ border-radius: 18px;
+ padding: 24px;
+}
+
+button {
+ margin-top: 12px;
+ padding: 12px 18px;
+ border: 0;
+ border-radius: 12px;
+ background: linear-gradient(90deg, var(--pink), var(--cyan));
+ color: #000;
+ font-weight: 700;
+ cursor: pointer;
+}
+// server.js
+const express = require('express');
+const path = require('path');
+
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.get('/api/status', (req, res) => {
+ res.json({
+ name: 'Neon Nexus',
+ mode: 'online',
+ message: 'Sistema ativo no núcleo cyberpunk.'
+ });
+});
+
+app.listen(port, () => {
+ console.log(`Server running on port ${port}`);
+});
